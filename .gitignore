@@ -25,6 +25,8 @@ extract_blueprint.py
 data/schemes.db
 # Admin analytics event log (runtime-only)
 data/events.db
+# MaxMind GeoLite2 DB for offline IP geolocation (download separately; not redistributable)
+data/GeoLite2-*.mmdb
 
 # Sync pipeline proposal (transient; turned into a PR by the workflow)
 data/_sync_proposal.json
