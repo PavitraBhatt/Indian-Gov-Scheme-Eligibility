@@ -347,8 +347,17 @@ def recent_checks(limit: int = 12) -> list[dict[str, Any]]:
         )
     finally:
         conn.close()
+    from .geoip import lookup as geo_lookup
+
     return [
-        {"ts": r[0], "state": r[1], "matched_count": r[2], "annual_cash": r[3], "ip": r[4]}
+        {
+            "ts": r[0],
+            "state": r[1],
+            "matched_count": r[2],
+            "annual_cash": r[3],
+            "ip": r[4],
+            "location": geo_lookup(r[4]),
+        }
         for r in rows
     ]
 
@@ -414,6 +423,8 @@ def recent_visitors(limit: int = 100) -> list[dict[str, Any]]:
         )
     finally:
         conn.close()
+    from .geoip import lookup as geo_lookup
+
     out = []
     for vid, first_ts, last_ts, ip, ua, last_step, rank in rows:
         out.append(
@@ -422,6 +433,7 @@ def recent_visitors(limit: int = 100) -> list[dict[str, Any]]:
                 "first_ts": first_ts,
                 "last_ts": last_ts,
                 "ip": ip or "—",
+                "location": geo_lookup(ip),
                 "user_agent": ua or "—",
                 "last_step": last_step,
                 "stage": _STAGE_LABEL.get(rank, "Only visited"),
